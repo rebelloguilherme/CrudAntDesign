@@ -1,0 +1,12 @@
+using CrudAntDesign.Application.DTOs;
+
+namespace CrudAntDesign.Application.Interfaces;
+
+public interface IProdutoEfService
+{
+    Task<IEnumerable<ProdutoDto>> ListarAsync(string? nome, string? categoria);
+    Task<ProdutoDto?> ObterPorIdAsync(int id);
+    Task<ProdutoDto> CriarAsync(CriarProdutoDto dto);
+    Task<bool> AtualizarAsync(int id, AtualizarProdutoDto dto);
+    Task<bool> ExcluirAsync(int id);
+}

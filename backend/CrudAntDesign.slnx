@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CrudAntDesign.Api/CrudAntDesign.Api.csproj" />
+    <Project Path="src/CrudAntDesign.Application/CrudAntDesign.Application.csproj" />
+    <Project Path="src/CrudAntDesign.Domain/CrudAntDesign.Domain.csproj" />
+    <Project Path="src/CrudAntDesign.Infrastructure/CrudAntDesign.Infrastructure.csproj" />
+  </Folder>
+</Solution>

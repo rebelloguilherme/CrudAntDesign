@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: crudantdesign-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no arquivo .env (veja .env.example)}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-crudantdesign_db}
+      MYSQL_USER: ${MYSQL_USER:-crud_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no arquivo .env (veja .env.example)}
+    ports:
+      - "3308:3306"
+    volumes:
+      - crudantdesign-mysql-data:/var/lib/mysql
+
+volumes:
+  crudantdesign-mysql-data:
