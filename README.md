@@ -133,6 +133,7 @@ Ambas as trilhas expõem o mesmo contrato REST, apenas em base paths diferentes:
 | POST | `/api/produtos-ef` | `/api/produtos-dapper` | Cria um produto |
 | PUT | `/api/produtos-ef/{id}` | `/api/produtos-dapper/{id}` | Atualiza um produto |
 | DELETE | `/api/produtos-ef/{id}` | `/api/produtos-dapper/{id}` | Remove um produto |
+| GET | `/api/produtos-ef/{id}/historico` | `/api/produtos-dapper/{id}/historico` | Lista o histórico de criação/edição do produto |
 
 A documentação interativa (Swagger) fica em `http://localhost:5180/swagger` com o backend rodando.
 

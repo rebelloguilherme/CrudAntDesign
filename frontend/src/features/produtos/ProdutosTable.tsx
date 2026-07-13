@@ -1,4 +1,4 @@
-import { EditOutlined } from "@ant-design/icons";
+import { EditOutlined, HistoryOutlined } from "@ant-design/icons";
 import { Button, Space, Table, Tag } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import ConfirmDeleteButton from "../../components/ConfirmDeleteButton";
@@ -9,13 +9,14 @@ interface ProdutosTableProps {
   loading: boolean;
   onEditar: (produto: Produto) => void;
   onExcluir: (id: number) => void;
+  onVerHistorico: (produto: Produto) => void;
 }
 
 function formatarPreco(preco: number) {
   return preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-function ProdutosTable({ produtos, loading, onEditar, onExcluir }: ProdutosTableProps) {
+function ProdutosTable({ produtos, loading, onEditar, onExcluir, onVerHistorico }: ProdutosTableProps) {
   const colunas: ColumnsType<Produto> = [
     {
       title: "Nome",
@@ -50,6 +51,9 @@ function ProdutosTable({ produtos, loading, onEditar, onExcluir }: ProdutosTable
         <Space>
           <Button icon={<EditOutlined />} size="small" onClick={() => onEditar(produto)}>
             Editar
+          </Button>
+          <Button icon={<HistoryOutlined />} size="small" onClick={() => onVerHistorico(produto)}>
+            Histórico
           </Button>
           <ConfirmDeleteButton
             titulo={`Excluir "${produto.nome}"?`}

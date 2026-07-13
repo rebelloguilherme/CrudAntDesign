@@ -46,4 +46,8 @@ public class ProdutosDapperController : ControllerBase
         var excluido = await _service.ExcluirAsync(id);
         return excluido ? NoContent() : NotFound();
     }
+
+    [HttpGet("{id:int}/historico")]
+    public async Task<ActionResult<IEnumerable<ProdutoHistoricoDto>>> ObterHistorico(int id)
+        => Ok(await _service.ObterHistoricoAsync(id));
 }

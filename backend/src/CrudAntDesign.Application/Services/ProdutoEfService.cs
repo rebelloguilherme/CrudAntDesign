@@ -48,6 +48,16 @@ public class ProdutoEfService : IProdutoEfService
         };
 
         var criado = await _repositorio.AddAsync(produto);
+
+        var historico = new ProdutoHistorico
+        {
+            ProdutoId = criado.Id,
+            Acao = "Criado",
+            Descricao = $"Nome: {criado.Nome}, Preço: {criado.Preco:C}, Estoque: {criado.Estoque}, Categoria: {criado.Categoria}",
+            DataHora = DateTime.UtcNow
+        };
+        await _repositorio.AdicionarHistoricoAsync(historico);
+
         return ParaDto(criado);
     }
 
@@ -64,10 +74,34 @@ public class ProdutoEfService : IProdutoEfService
         existente.Estoque = dto.Estoque;
         existente.Categoria = dto.Categoria;
 
-        return await _repositorio.UpdateAsync(existente);
+        var atualizado = await _repositorio.UpdateAsync(existente);
+
+        var historico = new ProdutoHistorico
+        {
+            ProdutoId = existente.Id,
+            Acao = "Atualizado",
+            Descricao = $"Nome: {existente.Nome}, Preço: {existente.Preco:C}, Estoque: {existente.Estoque}, Categoria: {existente.Categoria}",
+            DataHora = DateTime.UtcNow
+        };
+        await _repositorio.AdicionarHistoricoAsync(historico);
+
+        return atualizado;
     }
 
     public Task<bool> ExcluirAsync(int id) => _repositorio.DeleteAsync(id);
+
+    public async Task<IEnumerable<ProdutoHistoricoDto>> ObterHistoricoAsync(int produtoId)
+    {
+        var historico = await _repositorio.GetHistoricoAsync(produtoId);
+        return historico.Select(h => new ProdutoHistoricoDto
+        {
+            Id = h.Id,
+            ProdutoId = h.ProdutoId,
+            Acao = h.Acao,
+            Descricao = h.Descricao,
+            DataHora = h.DataHora
+        });
+    }
 
     private static ProdutoDto ParaDto(Produto produto) => new()
     {
