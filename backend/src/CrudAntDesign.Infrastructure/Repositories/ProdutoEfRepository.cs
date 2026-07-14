@@ -53,4 +53,18 @@ public class ProdutoEfRepository : IProdutoEfRepository
         await _context.SaveChangesAsync();
         return true;
     }
+
+    public async Task AdicionarHistoricoAsync(ProdutoHistorico historico)
+    {
+        _context.ProdutoHistoricos.Add(historico);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<IEnumerable<ProdutoHistorico>> GetHistoricoAsync(int produtoId)
+    {
+        return await _context.ProdutoHistoricos
+            .Where(h => h.ProdutoId == produtoId)
+            .OrderByDescending(h => h.DataHora)
+            .ToListAsync();
+    }
 }

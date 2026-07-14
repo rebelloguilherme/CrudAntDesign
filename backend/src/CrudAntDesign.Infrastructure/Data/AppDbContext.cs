@@ -11,9 +11,11 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<Produto> Produtos => Set<Produto>();
+    public DbSet<ProdutoHistorico> ProdutoHistoricos => Set<ProdutoHistorico>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfiguration(new ProdutoMapping());
+        modelBuilder.ApplyConfiguration(new ProdutoHistoricoMapping());
     }
 }

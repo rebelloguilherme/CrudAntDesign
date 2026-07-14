@@ -75,4 +75,28 @@ public class ProdutoDapperRepository : IProdutoDapperRepository
         var linhasAfetadas = await connection.ExecuteAsync(sql, new { Id = id });
         return linhasAfetadas > 0;
     }
+
+    public async Task AdicionarHistoricoAsync(ProdutoHistorico historico)
+    {
+        const string sql = """
+            INSERT INTO produto_historicos (ProdutoId, Acao, Descricao, DataHora)
+            VALUES (@ProdutoId, @Acao, @Descricao, @DataHora)
+            """;
+
+        using var connection = _connectionFactory.CreateConnection();
+        await connection.ExecuteAsync(sql, historico);
+    }
+
+    public async Task<IEnumerable<ProdutoHistorico>> GetHistoricoAsync(int produtoId)
+    {
+        const string sql = """
+            SELECT Id, ProdutoId, Acao, Descricao, DataHora
+            FROM produto_historicos
+            WHERE ProdutoId = @ProdutoId
+            ORDER BY DataHora DESC
+            """;
+
+        using var connection = _connectionFactory.CreateConnection();
+        return await connection.QueryAsync<ProdutoHistorico>(sql, new { ProdutoId = produtoId });
+    }
 }

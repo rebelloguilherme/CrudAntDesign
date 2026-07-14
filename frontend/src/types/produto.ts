@@ -17,3 +17,11 @@ export interface CriarProdutoInput {
 }
 
 export type AtualizarProdutoInput = CriarProdutoInput;
+
+export interface ProdutoHistorico {
+  id: number;
+  produtoId: number;
+  acao: string;
+  descricao: string;
+  dataHora: string;
+}

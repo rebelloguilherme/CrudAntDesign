@@ -9,4 +9,5 @@ public interface IProdutoEfService
     Task<ProdutoDto> CriarAsync(CriarProdutoDto dto);
     Task<bool> AtualizarAsync(int id, AtualizarProdutoDto dto);
     Task<bool> ExcluirAsync(int id);
+    Task<IEnumerable<ProdutoHistoricoDto>> ObterHistoricoAsync(int produtoId);
 }

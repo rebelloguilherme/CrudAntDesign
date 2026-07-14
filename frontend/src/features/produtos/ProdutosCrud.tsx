@@ -1,8 +1,9 @@
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, Flex, Input, Typography, message } from "antd";
 import { useEffect, useRef, useState } from "react";
-import type { CriarProdutoInput, Produto } from "../../types/produto";
+import type { CriarProdutoInput, Produto, ProdutoHistorico } from "../../types/produto";
 import ProdutoFormModal from "./ProdutoFormModal";
+import ProdutoHistoricoModal from "./ProdutoHistoricoModal";
 import ProdutosTable from "./ProdutosTable";
 import type { ProdutosApi } from "./produtosApiFactory";
 
@@ -19,6 +20,10 @@ function ProdutosCrud({ api, titulo, ativo }: ProdutosCrudProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [produtoEmEdicao, setProdutoEmEdicao] = useState<Produto | null>(null);
   const [busca, setBusca] = useState("");
+  const [isHistoricoModalOpen, setIsHistoricoModalOpen] = useState(false);
+  const [produtoDoHistorico, setProdutoDoHistorico] = useState<Produto | null>(null);
+  const [historico, setHistorico] = useState<ProdutoHistorico[]>([]);
+  const [carregandoHistorico, setCarregandoHistorico] = useState(false);
 
   // Garante que, se duas requisições de listagem estiverem em voo (ex.: o
   // StrictMode do React invoca o efeito de carregamento duas vezes em
@@ -61,6 +66,20 @@ function ProdutosCrud({ api, titulo, ativo }: ProdutosCrudProps) {
   function handleEditar(produto: Produto) {
     setProdutoEmEdicao(produto);
     setIsModalOpen(true);
+  }
+
+  async function handleVerHistorico(produto: Produto) {
+    setProdutoDoHistorico(produto);
+    setIsHistoricoModalOpen(true);
+    setCarregandoHistorico(true);
+    try {
+      const dados = await api.obterHistorico(produto.id);
+      setHistorico(dados);
+    } catch {
+      message.error("Erro ao carregar histórico");
+    } finally {
+      setCarregandoHistorico(false);
+    }
   }
 
   async function handleExcluir(id: number) {
@@ -115,6 +134,7 @@ function ProdutosCrud({ api, titulo, ativo }: ProdutosCrudProps) {
         loading={loading}
         onEditar={handleEditar}
         onExcluir={handleExcluir}
+        onVerHistorico={handleVerHistorico}
       />
 
       <ProdutoFormModal
@@ -123,6 +143,14 @@ function ProdutosCrud({ api, titulo, ativo }: ProdutosCrudProps) {
         confirmLoading={salvando}
         onSalvar={handleSalvar}
         onCancelar={() => setIsModalOpen(false)}
+      />
+
+      <ProdutoHistoricoModal
+        open={isHistoricoModalOpen}
+        produtoNome={produtoDoHistorico?.nome}
+        historico={historico}
+        loading={carregandoHistorico}
+        onFechar={() => setIsHistoricoModalOpen(false)}
       />
     </div>
   );

@@ -9,4 +9,6 @@ public interface IProdutoDapperRepository
     Task<Produto> AddAsync(Produto produto);
     Task<bool> UpdateAsync(Produto produto);
     Task<bool> DeleteAsync(int id);
+    Task AdicionarHistoricoAsync(ProdutoHistorico historico);
+    Task<IEnumerable<ProdutoHistorico>> GetHistoricoAsync(int produtoId);
 }
