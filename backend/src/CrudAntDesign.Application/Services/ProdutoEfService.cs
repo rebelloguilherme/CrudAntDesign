@@ -48,15 +48,7 @@ public class ProdutoEfService : IProdutoEfService
         };
 
         var criado = await _repositorio.AddAsync(produto);
-
-        var historico = new ProdutoHistorico
-        {
-            ProdutoId = criado.Id,
-            Acao = "Criado",
-            Descricao = $"Nome: {criado.Nome}, Preço: {criado.Preco:C}, Estoque: {criado.Estoque}, Categoria: {criado.Categoria}",
-            DataHora = DateTime.UtcNow
-        };
-        await _repositorio.AdicionarHistoricoAsync(historico);
+        await _repositorio.AdicionarHistoricoAsync(ProdutoHistoricoFactory.Criar(criado, "Criado"));
 
         return ParaDto(criado);
     }
@@ -75,15 +67,7 @@ public class ProdutoEfService : IProdutoEfService
         existente.Categoria = dto.Categoria;
 
         var atualizado = await _repositorio.UpdateAsync(existente);
-
-        var historico = new ProdutoHistorico
-        {
-            ProdutoId = existente.Id,
-            Acao = "Atualizado",
-            Descricao = $"Nome: {existente.Nome}, Preço: {existente.Preco:C}, Estoque: {existente.Estoque}, Categoria: {existente.Categoria}",
-            DataHora = DateTime.UtcNow
-        };
-        await _repositorio.AdicionarHistoricoAsync(historico);
+        await _repositorio.AdicionarHistoricoAsync(ProdutoHistoricoFactory.Criar(existente, "Atualizado"));
 
         return atualizado;
     }
